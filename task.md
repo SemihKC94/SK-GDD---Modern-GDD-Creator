@@ -1,0 +1,36 @@
+# SK GDD Project Tasks
+
+- [x] Project Initialization <!-- id: 0 -->
+    - [x] Create project directory and initialize Vite + React app
+    - [x] Setup basic folder structure and CSS variables (Modern Design System)
+- [ ] Planning & Design <!-- id: 1 -->
+    - [x] Create Implementation Plan
+    - [x] Define GDD Data Schema (JSON structure)
+- [x] Core Architecture <!-- id: 2 -->
+    - [x] Implement State Management (Zustand/Context) with LocalStorage persistence
+    - [x] Create Layout (Sidebar, Main Content Area) and Routing
+- [x] Feature: Dashboard <!-- id: 3 -->
+    - [x] List existing GDDs
+    - [x] Create New GDD (Modal with mandatory Overview fields)
+    - [x] Delete/Duplicate functionality
+- [x] Feature: GDD Editor Sections <!-- id: 4 -->
+    - [x] Implement Overview Section (Project Name, Genre, Concept, etc.)
+    - [x] Implement Gameplay Section (Flow, Objectives, Progression)
+    - [x] Implement Technics Section (Physics, AI, etc.)
+    - [x] Implement Art Section (Look&Feel, Audio)
+    - [x] Implement Additional Sections (Target Audience, Monetization, Platforms)
+- [x] Feature: Character System & Story Editor <!-- id: 5 -->
+    - [x] Character CRUD (Name, Image, Attributes, Alignment, Role)
+    - [x] Story Editor with '@' mention system for Characters
+    - [x] Integrate Character data into Story autocomplete
+- [x] Feature: Export <!-- id: 6 -->
+    - [x] Implement PDF Generation (using react-to-print)
+- [x] UI/UX Polish <!-- id: 7 -->
+    - [x] Apply Modern Color Palette and Animations
+    - [x] Ensure Responsive Design
+    - [x] Final Verification
+- [x] **Open Source Release Preparation**
+    - [x] Create `LICENSE` (MIT)
+    - [x] Create `CONTRIBUTING.md`
+    - [x] Optimize `.gitignore` for public release
+

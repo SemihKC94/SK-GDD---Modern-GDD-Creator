@@ -1,0 +1,151 @@
+.printContainer {
+    padding: 40px;
+    background: white;
+    color: black;
+    font-family: 'Times New Roman', serif;
+    /* Classic doc look */
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.titlePage {
+    text-align: center;
+    padding: 100px 0;
+    margin-bottom: 50px;
+    border-bottom: 2px solid #000;
+}
+
+.projectTitle {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.metaInfo {
+    font-size: 1.2rem;
+    color: #444;
+}
+
+.section {
+    margin-bottom: 40px;
+    break-inside: avoid;
+}
+
+.sectionTitle {
+    font-size: 1.8rem;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: #222;
+}
+
+.block {
+    margin-bottom: 1.5rem;
+}
+
+.block h3 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #444;
+}
+
+.block p {
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.pageBreak {
+    page-break-after: always;
+}
+
+.charGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Stack vertically for print usually better but grid is ok */
+    gap: 20px;
+}
+
+.charCard {
+    display: flex;
+    border: 1px solid #eee;
+    padding: 10px;
+    break-inside: avoid;
+}
+
+.charImg {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-right: 20px;
+}
+
+.charContent h4 {
+    margin: 0 0 5px;
+    font-size: 1.2rem;
+}
+
+.charRole {
+    display: block;
+    margin-bottom: 10px;
+    font-style: italic;
+    color: #666;
+}
+
+.charAttr {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.twoCol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .printContainer {
+        width: 100%;
+        max-width: none;
+        padding: 40px;
+        /* Added padding for print */
+    }
+}
+
+/* Mention styling for print/preview using partial class matching for robustness */
+.block span[class*="mention"] {
+    display: inline-block;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    margin: 0 2px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.block span[class*="mentionGood"] {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    border-color: #166534;
+}
+
+.block span[class*="mentionNeutral"] {
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
+    border-color: #475569;
+}
+
+.block span[class*="mentionBad"] {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+    border-color: #991b1b;
+}

@@ -1,0 +1,194 @@
+.container {
+    position: relative;
+    width: 100%;
+}
+
+.editor {
+    width: 100%;
+    min-height: 300px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    outline: none;
+    white-space: pre-wrap;
+    overflow-y: auto;
+}
+
+.editor:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.placeholder {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Mentions */
+.mention {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 2px;
+    position: relative;
+    user-select: none;
+}
+
+.mentionGood {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.mentionNeutral {
+    background: rgba(148, 163, 184, 0.2);
+    color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.mentionBad {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Autocomplete Popup */
+.mentionPopup {
+    position: absolute;
+    z-index: 100;
+    background: #1e1e2e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    width: 200px;
+    overflow: hidden;
+    animation: fadeIn 0.1s ease-out;
+}
+
+.mentionItem {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    gap: 10px;
+}
+
+.mentionItem:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.thumb,
+.thumbPlaceholder {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.thumbPlaceholder {
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Hover Card */
+.hoverCard {
+    position: absolute;
+    z-index: 200;
+    background: #1e1e2e;
+    /* Darker bg like dashboard */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+    width: 280px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.2s ease-out;
+    pointer-events: none;
+    /* Let clicks pass through if needed, but usually we want to click on it? logic says no, click on mention goes to link */
+    /* If we want the card to cover, we might need pointer-events auto. 
+       But current req is "hover shows detail, click goes to page". */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cardThumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.cardInfo h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.cardRole {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: block;
+}
+
+.cardBody {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.cardBadge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+.badgeGood {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
+
+.badgeNeutral {
+    background: rgba(148, 163, 184, 0.2);
+    color: #94a3b8;
+}
+
+.badgeBad {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
