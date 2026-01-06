@@ -1,5 +1,7 @@
 # SK GDD - Game Design Document Creator
 
+<a href="https://skgdd.vercel.app">**🚀 Live Demo**</a>
+
 SK GDD is a powerful, modern, and user-friendly web application designed to help game developers create, manage, and export comprehensive **Game Design Documents (GDD)**. With a focus on organization and rich text features, SK GDD streamlines the pre-production phase of game development.
 
 ## 🚀 Key Features
